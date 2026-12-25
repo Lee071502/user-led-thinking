@@ -5,23 +5,29 @@
 
 ## 中文
 
-### 我为什么做「先听我说」
+### 设计背景与目标
 
-我有时候用 AI 用到一半，会发现自己在跟它吵架。
+#### 1. 使用中遇到的问题
 
-「等一下，我没让你做这个。」「我刚才说的不是这个意思。」「你先听我说完行不行？」
+在使用大语言模型辅助研究和写作时，我经常通过语音整理思路。这个过程中，我会反复修正自己的表述，也会提到一些尚未确定的想法。实际使用中，我观察到三个问题。
 
-说实话，骂它两句可能挺解气。然后呢？它又回了我一大段。我还得读。
+- **意图识别偏差**。模型有时会将思考过程中提到的可能性理解为已经确定的任务。
+- **额外的认知负担**。一个具体问题常常引出多套建议。阅读、筛选和核实这些信息需要额外的时间。
+- **思考过程被打断**。例如，在一次选品研究中，我还在判断现有数据能否证明消费需求，模型已经开始推荐商品。处理完这些建议后，我需要重新梳理原来的问题。
 
-我平时喜欢用语音，边说边想。一句话说到一半改了主意，或者顺嘴提了个以后可能会做的事，都很正常。有一次做选品调研，我还在琢磨手里的数据能不能说明有人需要这东西，AI 已经替我挑起了商品。
+#### 2. 设计思路
 
-它写得很快。可读完这些建议、判断哪些有用，再想起来我刚才到底在琢磨什么，费的都是我的时间。
+对话让工具更容易使用，也容易让人把精力花在反复解释意图、纠正回答方向上。我希望保留模型理解上下文和独立判断的能力，同时由使用者决定讨论范围、探索顺序和开始执行的时机。
 
-**我做这个 Skill，也想把自己往回拽一拽。** 聊天框很容易让我觉得对面坐着个人，一不顺心就开始跟它掰扯。可我打开它，是想用一个工具把手上的事做得快一点。
+#### 3. 具体做法
 
-所以我希望它听完一大段语音，先帮我理清我在说什么。我问一个问题，它就回答这一个。我的判断有漏洞，直接指出来。至于下一步，等我开口。
+- **整理需求**。对较长的语音输入，先概括当前意图，区分明确要求与暂时设想。
+- **控制回答范围**。围绕当前问题给出结论和必要依据，指出影响判断的事实或推理漏洞。
+- **支持逐步探索**。由使用者决定何时拓展话题。收到明确的执行要求后，直接完成授权范围内的工作。
 
-有时候我也会说「行，剩下的你全做了吧」。这时候，可别又停下来问我要不要继续。
+#### 4. 效果评估
+
+我关注两个指标。一是回答是否准确保留了原意，二是使用者需要多少次纠正方向才能完成当前任务。可以用同一段输入进行[对照测试](zh/TESTS.md)，比较启用前后的表现。
 
 ### 使用示例
 
@@ -39,23 +45,29 @@
 
 ## English
 
-### Why I built this
+### Design rationale and objectives
 
-Sometimes, halfway through a task, I catch myself arguing with the AI.
+#### 1. Observed problems
 
-“Wait, I didn't ask you to do that.” “That's not what I meant.” “Can you just let me finish?”
+I often use voice input to organize my thoughts while researching and writing. I revise statements as I speak and mention possibilities I have yet to decide on. In practice, I have encountered three recurring problems.
 
-Honestly, venting feels good for a second. Then it writes me another essay. Guess who has to read it.
+- **Misinterpreted intent.** The model sometimes treats a tentative idea as a task I have authorized.
+- **Additional cognitive load.** A focused question can prompt several proposals. Reading, filtering, and checking them takes time.
+- **Interrupted reasoning.** During a product selection project, I was assessing whether the available data supported a claim about consumer demand. The model had already started recommending products. After reviewing those suggestions, I had to reconstruct my original question.
 
-I use voice input a lot. I change my mind mid-sentence and mention things I might do later. Once, while researching products, I was still trying to figure out whether the data showed any real demand. The AI was already picking products for me.
+#### 2. Design approach
 
-It took seconds to write those suggestions. Reading them, figuring out what to ignore, and remembering where I was going with my question took considerably longer.
+A conversational interface makes a tool easier to use, but repeated clarification can draw attention away from the task. I wanted to preserve the model’s ability to interpret context and exercise independent judgment while leaving the scope, sequence, and timing of the work to the user.
 
-**I built this skill partly to catch myself doing that.** A chat window makes it easy to feel like there's a person on the other side, someone I need to get through to. I opened it because I wanted a tool to help me get something done faster.
+#### 3. Implementation
 
-After a rambling voice note, help me sort out what I'm trying to say. If I ask one question, answer that one. If there's a hole in my reasoning, point it out. Let me decide where to go next.
+- **Clarify intent.** Summarize long voice inputs and distinguish explicit requests from tentative ideas.
+- **Limit the scope of each response.** Answer the current question with relevant evidence and flag factual or logical issues that affect the conclusion.
+- **Support incremental exploration.** Let the user decide when to broaden the discussion. Once the user requests action, complete the work within the authorized scope.
 
-And sometimes I'll say, “Okay, take it from here.” Please don't stop halfway through to ask if I'd like you to continue.
+#### 4. Evaluation
+
+I use two criteria to assess the skill. Does the response preserve the intended meaning? How often does the user have to redirect the conversation to complete the task? The [comparison prompts](en/TESTS.md) provide a way to test the same inputs with and without the skill.
 
 ### Example
 
