@@ -1,0 +1,6 @@
+interface:
+  display_name: "User-Led Thinking"
+  short_description: "Organize spoken thoughts and stay on the current question"
+  default_prompt: "Use $user-led-thinking to reflect my intent and answer only what I ask."
+policy:
+  allow_implicit_invocation: false
