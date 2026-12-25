@@ -1,0 +1,7 @@
+interface:
+  display_name: "先听我说"
+  short_description: "从语音和零散想法中理清当前需求，按你的节奏回答或执行，保留你的决定权"
+  default_prompt: "请用 $user-led-thinking 帮我理清下面这段话，只回应我当前的问题。"
+
+policy:
+  allow_implicit_invocation: false
