@@ -7,19 +7,22 @@
 
 ### 设计背景与目标
 
-#### 1. 使用中遇到的问题
+#### 1. 语音输入与思路整理
 
-在使用大语言模型辅助研究和写作时，我经常通过语音整理思路。这个过程中，我会反复修正自己的表述，也会提到一些尚未确定的想法。实际使用中，我观察到三个问题。
+我经常用语音记录想法。对我来说，边说边想时思路最容易发散，也最容易捕捉到一闪而过的灵感。我可以先把几个方向都说出来，哪怕它们彼此矛盾，甚至还没想好自己究竟要解决什么问题。
 
-- **意图识别偏差**。模型有时会将思考过程中提到的可能性理解为已经确定的任务。
-- **额外的认知负担**。一个具体问题常常引出多套建议。阅读、筛选和核实这些信息需要额外的时间。
-- **思考过程被打断**。例如，在一次选品研究中，我还在判断现有数据能否证明消费需求，模型已经开始推荐商品。处理完这些建议后，我需要重新梳理原来的问题。
+在这个阶段，我需要大语言模型帮我整理思路。**说出一个想法，并不意味着我已经决定去做。** 哪些想法值得保留、哪些还需要推敲、什么时候可以开始执行，都需要我自己判断。
 
-#### 2. 设计思路
+#### 2. 交互中的额外负担
 
-对话让工具更容易使用，也容易让人把精力花在反复解释意图、纠正回答方向上。我希望保留模型理解上下文和独立判断的能力，同时由使用者决定讨论范围、探索顺序和开始执行的时机。
+- **信息筛选成本**。我提出一个具体问题时，模型常常同时给出多种建议。即使最后一条也用不上，我仍然要花时间阅读、判断和筛选。
+- **思考中断**。在一次陌生领域的选品研究中，我还在判断现有数据能否说明消费者有这项需求，模型已经开始推荐商品。我的注意力随之转向了比较商品，原本要弄清的问题却搁在了一边。
 
-#### 3. 具体做法
+#### 3. 设计原则与实现
+
+我设计「先听我说」，是想重新强调 **AI 的工具属性**。对话是我使用工具的方式。我希望自己掌握工作的方向和节奏，让模型沿着我的思路提供支持。
+
+尤其在陌生领域，亲自提出问题、寻找证据、修正判断，本身就是我学习的过程。即使模型能直接给出一个可用的结论，我也希望保留自己走到这个结论的机会。
 
 - **整理需求**。对较长的语音输入，先概括当前意图，区分明确要求与暂时设想。
 - **控制回答范围**。围绕当前问题给出结论和必要依据，指出影响判断的事实或推理漏洞。
@@ -47,19 +50,22 @@
 
 ### Design rationale and objectives
 
-#### 1. Observed problems
+#### 1. Using voice input to develop ideas
 
-I often use voice input to organize my thoughts while researching and writing. I revise statements as I speak and mention possibilities I have yet to decide on. In practice, I have encountered three recurring problems.
+I often record ideas by speaking them aloud. My thinking tends to branch out as I talk, which helps me capture ideas I might otherwise lose. I can put several possibilities into words before I know exactly what problem I want to solve, even when those possibilities contradict one another.
 
-- **Misinterpreted intent.** The model sometimes treats a tentative idea as a task I have authorized.
-- **Additional cognitive load.** A focused question can prompt several proposals. Reading, filtering, and checking them takes time.
-- **Interrupted reasoning.** During a product selection project, I was assessing whether the available data supported a claim about consumer demand. The model had already started recommending products. After reviewing those suggestions, I had to reconstruct my original question.
+At that stage, I want the model to help me organize my thoughts. **Mentioning an idea does not mean I have decided to act on it.** I want to decide what to keep, what needs more thought, and when to begin.
 
-#### 2. Design approach
+#### 2. The cost of unnecessary interaction
 
-A conversational interface makes a tool easier to use, but repeated clarification can draw attention away from the task. I wanted to preserve the model’s ability to interpret context and exercise independent judgment while leaving the scope, sequence, and timing of the work to the user.
+- **Time spent filtering information.** A single question often prompts several suggestions. Even when I use none of them, I still have to read and evaluate them.
+- **Interrupted reasoning.** While researching an unfamiliar market, I was assessing whether the data showed a real consumer need. The model had already started recommending products. I found myself comparing them while my original question went unanswered.
 
-#### 3. Implementation
+#### 3. Design principles and implementation
+
+I built User-Led Thinking to emphasize **the role of AI as a tool**. Conversation is how I use that tool. I want to set the direction and pace of the work, with the model supporting my reasoning as it develops.
+
+When I am new to a field, asking questions, finding evidence, and revising my judgment are part of how I learn. Even when the model can offer a useful conclusion immediately, I want the opportunity to work it out for myself.
 
 - **Clarify intent.** Summarize long voice inputs and distinguish explicit requests from tentative ideas.
 - **Limit the scope of each response.** Answer the current question with relevant evidence and flag factual or logical issues that affect the conclusion.
