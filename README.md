@@ -5,38 +5,37 @@
 
 ## 中文
 
-### 设计背景与目标
+### 设计报告
 
-#### 1. 语音输入与思路整理
+#### 1. 使用背景
 
-我经常用语音记录想法。对我来说，边说边想时思路最容易发散，也最容易捕捉到一闪而过的灵感。我可以先把几个方向都说出来，哪怕它们彼此矛盾，甚至还没想好自己究竟要解决什么问题。
+语音输入便于在思考过程中捕捉灵感。一段口述可能同时包含背景信息、尚未成形的假设和明确的请求，甚至涉及彼此矛盾的方案。此时，用户可能仍在界定问题。模型若将口述中提及的方案直接转化为执行任务，就容易误判用户意图。
 
-在这个阶段，我需要大语言模型帮我整理思路。**说出一个想法，并不意味着我已经决定去做。** 哪些想法值得保留、哪些还需要推敲、什么时候可以开始执行，都需要我自己判断。
+#### 2. 主要问题
 
-#### 2. 交互中的额外负担
+**信息筛选成本。** 当模型在回答具体问题时附加多项建议，用户需要逐一阅读并判断其相关性。即使最终没有采纳任何建议，筛选过程仍会占用时间。
 
-- **信息筛选成本**。我提出一个具体问题时，模型常常同时给出多种建议。即使最后一条也用不上，我仍然要花时间阅读、判断和筛选。
-- **思考中断**。在一次陌生领域的选品研究中，我还在判断现有数据能否说明消费者有这项需求，模型已经开始推荐商品。我的注意力随之转向了比较商品，原本要弄清的问题却搁在了一边。
+**思考过程受到干扰。** 在一次商品采购研究中，用户正在评估现有数据能否证明某项消费需求，模型随即推荐了多款商品。讨论由需求验证转向商品比较，最初的问题仍未得到解答。
 
-#### 3. 设计原则与实现
+在陌生领域，提出问题、查找证据和修正判断也是学习的重要环节。模型过早给出方案，可能影响用户独立形成判断的过程。
 
-我设计「先听我说」，是想重新强调 **AI 的工具属性**。对话是我使用工具的方式。我希望自己掌握工作的方向和节奏，让模型沿着我的思路提供支持。
+#### 3. 设计目标与响应规则
 
-尤其在陌生领域，亲自提出问题、寻找证据、修正判断，本身就是我学习的过程。即使模型能直接给出一个可用的结论，我也希望保留自己走到这个结论的机会。
+本 Skill 强调 **AI 的工具属性**。用户决定研究方向、工作节奏和执行时机，模型根据当前请求提供支持。
 
-- **整理需求**。对较长的语音输入，先概括当前意图，区分明确要求与暂时设想。
-- **控制回答范围**。围绕当前问题给出结论和必要依据，指出影响判断的事实或推理漏洞。
-- **支持逐步探索**。由使用者决定何时拓展话题。收到明确的执行要求后，直接完成授权范围内的工作。
+- **意图识别**。对较长的口述内容，先梳理已明确的需求，将暂时设想单独列出。
+- **回答范围**。围绕当前问题提供结论和必要依据，指出可能影响判断的事实错误或推理漏洞。
+- **执行时机**。由用户决定何时拓展讨论。收到明确指令后，模型在授权范围内完成任务。
 
-#### 4. 效果评估
+#### 4. 评估方法
 
-我关注两个指标。一是回答是否准确保留了原意，二是使用者需要多少次纠正方向才能完成当前任务。可以用同一段输入进行[对照测试](zh/TESTS.md)，比较启用前后的表现。
+可使用[同一组输入](zh/TESTS.md)对比启用前后的表现，重点考察两项指标：回答对原意的保留程度，以及完成当前任务前用户需要纠正讨论方向的次数。
 
 ### 使用示例
 
-> $user-led-thinking 我可能要做个网站，先不决定。你只帮我整理一下我刚刚说的用户需求。
+> $user-led-thinking 建网站只是一个备选方案。请先整理刚才提到的用户需求。
 
-它会整理你已表达的需求，把网站保留为一个可能的方向，不开始设计或写代码。
+预期输出为用户需求摘要。网站方案保留为备选项，暂不开展设计或开发。
 
 ### 安装
 
@@ -48,38 +47,37 @@
 
 ## English
 
-### Design rationale and objectives
+### Design report
 
-#### 1. Using voice input to develop ideas
+#### 1. Context
 
-I often record ideas by speaking them aloud. My thinking tends to branch out as I talk, which helps me capture ideas I might otherwise lose. I can put several possibilities into words before I know exactly what problem I want to solve, even when those possibilities contradict one another.
+Voice input helps people capture ideas as they emerge. A single spoken entry can mix background information, tentative hypotheses, and explicit requests. It may even include conflicting proposals. When the user is still defining the problem, treating a proposal as an instruction can misrepresent their intent.
 
-At that stage, I want the model to help me organize my thoughts. **Mentioning an idea does not mean I have decided to act on it.** I want to decide what to keep, what needs more thought, and when to begin.
+#### 2. Problems observed
 
-#### 2. The cost of unnecessary interaction
+**Time spent filtering information.** When a model adds several suggestions to a focused answer, the user has to read and assess each one. This takes time even if the user adopts none of them.
 
-- **Time spent filtering information.** A single question often prompts several suggestions. Even when I use none of them, I still have to read and evaluate them.
-- **Interrupted reasoning.** While researching an unfamiliar market, I was assessing whether the data showed a real consumer need. The model had already started recommending products. I found myself comparing them while my original question went unanswered.
+**Interrupted reasoning.** In a procurement study, the user was assessing whether the available data supported a claim about consumer demand. The model recommended several products. The discussion shifted to comparing products before the original question had been resolved.
 
-#### 3. Design principles and implementation
+In unfamiliar fields, formulating questions, finding evidence, and revising judgments are part of learning. Premature recommendations can interfere with that process.
 
-I built User-Led Thinking to emphasize **the role of AI as a tool**. Conversation is how I use that tool. I want to set the direction and pace of the work, with the model supporting my reasoning as it develops.
+#### 3. Design objectives and response rules
 
-When I am new to a field, asking questions, finding evidence, and revising my judgment are part of how I learn. Even when the model can offer a useful conclusion immediately, I want the opportunity to work it out for myself.
+The skill emphasizes **the role of AI as a tool**. The user sets the direction and pace of the work and decides when to act. The model supports the current request.
 
-- **Clarify intent.** Summarize long voice inputs and distinguish explicit requests from tentative ideas.
-- **Limit the scope of each response.** Answer the current question with relevant evidence and flag factual or logical issues that affect the conclusion.
-- **Support incremental exploration.** Let the user decide when to broaden the discussion. Once the user requests action, complete the work within the authorized scope.
+- **Identify intent.** Summarize explicit requests in long spoken entries and list tentative ideas separately.
+- **Keep answers focused.** Address the current question, provide relevant evidence, and flag factual or logical errors that could affect the conclusion.
+- **Act on explicit instructions.** Let the user decide when to broaden the discussion. Once the user requests action, complete the task within the authorized scope.
 
-#### 4. Evaluation
+#### 4. Evaluation method
 
-I use two criteria to assess the skill. Does the response preserve the intended meaning? How often does the user have to redirect the conversation to complete the task? The [comparison prompts](en/TESTS.md) provide a way to test the same inputs with and without the skill.
+Run the [same prompts](en/TESTS.md) with and without the skill. Compare how closely each response preserves the intended meaning and count how often the user has to redirect the discussion before completing the task.
 
 ### Example
 
-> $user-led-thinking I might build a website. For now, just summarize the user needs I described.
+> $user-led-thinking A website is one possibility. Please summarize the user needs described earlier.
 
-The skill summarizes the needs and keeps the website tentative. It waits for your request before designing or coding.
+The expected output is a summary of user needs. The website remains an option. No design or development work begins.
 
 ### Installation
 
