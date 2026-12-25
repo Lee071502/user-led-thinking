@@ -7,13 +7,21 @@
 
 ### 我为什么做「先听我说」
 
-我常用语音和 AI 说话。说着说着会改口，有时提到一个方向，只是想先记下来。对我来说，最累的时刻是我还在整理问题，屏幕上已经出现了好几套方案。
+我有时候用 AI 用到一半，会发现自己在跟它吵架。
 
-有一次我在研究一个陌生行业。我只想弄清楚手上的数据能说明什么，AI 却连接下来该选什么产品都替我想好了。等我读完、筛完，再回头想自己刚才要问什么，思路已经断了。
+「等一下，我没让你做这个。」「我刚才说的不是这个意思。」「你先听我说完行不行？」
 
-我喜欢用聊天的方式操作工具。至于这件事怎么做、下一步往哪走，我想自己决定。我希望模型保留充分的判断力，能听懂一段零散的表达，也敢指出我哪里想错了。只是在我问完一个问题后，给我一点时间想下一个。
+说实话，骂它两句可能挺解气。然后呢？它又回了我一大段。我还得读。
 
-这个 Skill 把这种工作习惯写成了可以复用的指令。想一步步探索时，就停在当前问题。想把整件事交给 AI 做时，也可以直接说。
+我平时喜欢用语音，边说边想。一句话说到一半改了主意，或者顺嘴提了个以后可能会做的事，都很正常。有一次做选品调研，我还在琢磨手里的数据能不能说明有人需要这东西，AI 已经替我挑起了商品。
+
+它写得很快。可读完这些建议、判断哪些有用，再想起来我刚才到底在琢磨什么，费的都是我的时间。
+
+**我做这个 Skill，也想把自己往回拽一拽。** 聊天框很容易让我觉得对面坐着个人，一不顺心就开始跟它掰扯。可我打开它，是想用一个工具把手上的事做得快一点。
+
+所以我希望它听完一大段语音，先帮我理清我在说什么。我问一个问题，它就回答这一个。我的判断有漏洞，直接指出来。至于下一步，等我开口。
+
+有时候我也会说「行，剩下的你全做了吧」。这时候，可别又停下来问我要不要继续。
 
 ### 使用示例
 
@@ -33,13 +41,21 @@
 
 ### Why I built this
 
-I often use voice input to think out loud. I change my mind halfway through a sentence. Sometimes I mention an idea just to park it for later. It gets tiring when I'm still working out the question and the screen is already full of plans.
+Sometimes, halfway through a task, I catch myself arguing with the AI.
 
-Once, while researching an unfamiliar industry, I asked what I could infer from the data I had. The AI went ahead and suggested which products to pick. By the time I'd read through the suggestions and decided what to ignore, I'd lost my train of thought.
+“Wait, I didn't ask you to do that.” “That's not what I meant.” “Can you just let me finish?”
 
-I like being able to talk to a tool. I also want to decide where the work goes next. I want a model that can make sense of a rambling voice note and tell me when my reasoning is off. Once it's answered my question, I'd like a little room to think of the next one.
+Honestly, venting feels good for a second. Then it writes me another essay. Guess who has to read it.
 
-This skill turns that preference into reusable instructions. Explore one question at a time, or ask for the whole task to be done when you're ready.
+I use voice input a lot. I change my mind mid-sentence and mention things I might do later. Once, while researching products, I was still trying to figure out whether the data showed any real demand. The AI was already picking products for me.
+
+It took seconds to write those suggestions. Reading them, figuring out what to ignore, and remembering where I was going with my question took considerably longer.
+
+**I built this skill partly to catch myself doing that.** A chat window makes it easy to feel like there's a person on the other side, someone I need to get through to. I opened it because I wanted a tool to help me get something done faster.
+
+After a rambling voice note, help me sort out what I'm trying to say. If I ask one question, answer that one. If there's a hole in my reasoning, point it out. Let me decide where to go next.
+
+And sometimes I'll say, “Okay, take it from here.” Please don't stop halfway through to ask if I'd like you to continue.
 
 ### Example
 
